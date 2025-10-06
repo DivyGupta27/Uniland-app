@@ -10,11 +10,13 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import mytime from '../../utils/data'
 import { useRoute, useNavigation } from '@react-navigation/native';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import RazorpayCheckout from './RazorpayCheckout';
 import data from '../../utils/data';
+import { Picker } from '@react-native-picker/picker';
 
 // Placeholder PhonePe component
 const PhonePeCheckout = ({ userData, amount, onSuccess, onError }) => {
@@ -149,12 +151,21 @@ const BookAgent = () => {
               value={formData.preferredDate}
               onChangeText={val => handleInputChange('preferredDate', val)}
             />
-            <TextInput
-              style={styles.input}
-              placeholder="Preferred Time (e.g. 2:00 PM)"
-              value={formData.preferredTime}
-              onChangeText={val => handleInputChange('preferredTime', val)}
-            />
+ 
+            <View style={styles.dropdown}>
+                  <Picker
+                    selectedValue={formData.preferredTime}
+                    onValueChange={value => handleInputChange('preferredTime', value)}>
+                    <Picker.Item label="Select Time" value="" />
+                    {mytime.time.map((loc,i) => (
+                      <Picker.Item
+                        key={i}
+                        label={loc}
+                        value={loc}
+                      />
+                    ))}
+                  </Picker>
+                </View>
             <TextInput
               style={styles.input}
               placeholder="Address"
@@ -372,5 +383,11 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: '#e5e7eb',
     paddingTop: 8,
+  },
+    dropdown: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 10,
+    marginBottom: 10,
   },
 });

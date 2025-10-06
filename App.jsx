@@ -40,6 +40,7 @@ import Addproperties from './src/component/Addproperties';
 import EditAgent from './src/component/EditAgent';
 import BookAgent from './src/component/BookAgent';
 import Ourservices from './src/component/Ourservices';
+import Appointment from './src/component/Appointment';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -71,6 +72,7 @@ const HomeStack = () => (
     <Stack.Screen name="AddProperties" component={Addproperties} />
     <Stack.Screen name="EditAgent" component={EditAgent} />
     <Stack.Screen name="Ourservices" component={Ourservices} />
+    <Stack.Screen name="Appointments" component={Appointment} />
   </Stack.Navigator>
 );
 
