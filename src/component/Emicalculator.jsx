@@ -8,6 +8,7 @@ import {
   ScrollView,
   Dimensions,
 } from "react-native";
+import Navbar from "./Navbar";
 
 // Main EMI Calculator component (no external npm libs)
 const Emicalculator = () => {
@@ -58,8 +59,10 @@ const Emicalculator = () => {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>EMI Calculator</Text>
+    <>
+    <Navbar/>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>EMI Calculator</Text>
 
       <View style={styles.inputGroup}>
         <Text style={styles.label}>Loan Amount (₹)</Text>
@@ -130,6 +133,7 @@ const Emicalculator = () => {
         </View>
       )}
     </ScrollView>
+    </>
   );
 };
 
@@ -286,6 +290,7 @@ const CustomPieChart = ({ data, size = 220 }) => {
         </View>
       </View>
     </View>
+  
   );
 };
 

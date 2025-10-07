@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import Navbar from './Navbar';
 import mydata from '../../utils/data';
-import DownloadBrochure from './DownloadBrochure';
+import Pdf from './Pdf';
 
 
 const BASE_URL = 'http://' + mydata.BASE_URL;
@@ -167,6 +167,7 @@ const ViewProperty = ({route, navigation}) => {
         <View style={styles.headerRow}>
           <Text style={styles.title}>{property.title || 'Untitled'}</Text>
           {/* <DownloadBrochure /> */}
+          <Pdf/>
           <TouchableOpacity onPress={() => setShowModal(true)}>
             <Text style={styles.interestedBtn}>Interested</Text>
           </TouchableOpacity>

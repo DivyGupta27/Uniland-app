@@ -1,30 +1,38 @@
-import {Image, Pressable, StyleSheet, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {useNavigation} from '@react-navigation/native';
-import decodeToken from '../decode';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Navbar = () => {
-  const [myuserData, setUserData] = useState();
-  const [loading, setLoading] = useState(true);
+  const [myuserData, setUserData] = useState(null);
   const navigation = useNavigation();
-  
-  AsyncStorage.getItem('token')
-  .then((token) => {
-    if (token) {
-      const parsedToken = JSON.parse(token); // <-- parse the JSON string
-      console.log('this is mytoken dashboard', parsedToken);
-      console.log(parsedToken.isAdmin); // now this works
-      setUserData(parsedToken.id);
-    } else {
-      console.log('No token found');
-    }
-  })
-  .catch((error) => {
-    console.log('Error reading token', error);
-  });
 
-  // console.log('this in my token'+ myuserData);
+  useEffect(() => {
+    let isMounted = true; // ✅ track mount status
+
+    const fetchToken = async () => {
+      try {
+        const token = await AsyncStorage.getItem('token');
+        if (token) {
+          const parsedToken = JSON.parse(token);
+          console.log('this is mytoken dashboard', parsedToken);
+          console.log(parsedToken.isAdmin);
+
+          if (isMounted) setUserData(parsedToken.id); // ✅ safe update
+        } else {
+          console.log('No token found');
+        }
+      } catch (error) {
+        console.log('Error reading token', error);
+      }
+    };
+
+    fetchToken();
+
+    return () => {
+      isMounted = false; // ✅ cleanup
+    };
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -36,7 +44,7 @@ const Navbar = () => {
         />
       </Pressable>
 
-      <Pressable 
+      <Pressable
         onPress={() => {
           if (myuserData == null) {
             navigation.navigate('Login');
